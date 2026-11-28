@@ -14,6 +14,17 @@ repositories {
     mavenCentral()
 }
 
+sourceSets {
+    client {
+        java {
+            srcDirs = ['src/client/java']
+        }
+        resources {
+            srcDirs = ['src/client/resources']
+        }
+    }
+}
+
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
@@ -26,6 +37,18 @@ processResources {
     filesMatching("fabric.mod.json") {
         expand "version": project.version
     }
+}
+
+tasks.named('processClientResources', ProcessResources) {
+    inputs.property "version", project.version
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version
+    }
+}
+
+jar {
+    from sourceSets.main.output
+    from sourceSets.client.output
 }
 
 tasks.withType(JavaCompile).configureEach {
