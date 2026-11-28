@@ -12,6 +12,9 @@
   "entrypoints": {
     "main": [
       "com.example.bossmod.BossMod"
+    ],
+    "client": [
+      "com.example.bossmod.client.BossModClient"
     ]
   },
   "depends": {
